@@ -1,0 +1,16 @@
+:root { --bg: #f7f7f8; --card: #fff; --text: #1b1d24; --muted: #5b6272; --line: #e2e4ea; --accent: #2b5fd9; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111319; --card: #191c24; --text: #e9ebf1; --muted: #9aa2b4; --line: #2b303c; --accent: #8fb0ff; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+main { max-width: 700px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+a { color: var(--accent); }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.1rem; margin-top: 2rem; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; font-size: .9rem; }
+.app { display: flex; gap: 1rem; background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--c); border-radius: 12px; padding: 1rem; margin-bottom: 1rem; }
+.app img { width: 56px; height: 56px; border-radius: 13px; }
+.app h2 { margin: 0 0 .25rem; }
+.app p { margin: 0; font-size: .95rem; }
+footer { border-top: 1px solid var(--line); margin-top: 3rem; padding-top: 1rem; color: var(--muted); font-size: .85rem; }
