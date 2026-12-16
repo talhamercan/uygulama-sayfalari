@@ -1,5 +1,5 @@
 // Public page: sign in and delete the account (Google Play asks for this URL), reset a password,
-// and set the first password after an invitation.
+// set the first password after an invitation, and land here from the confirmation e-mail.
 import { card, confirmDialog, download, field, form, h, say } from "./dom.js";
 
 const TEXT = {
@@ -15,7 +15,7 @@ const TEXT = {
     removeTitle: "Hesap kalıcı olarak silinsin mi?", removeBody: "Hesap üç uygulamada ortaktır; üçünün de yedeği silinir. Bu işlem geri alınamaz.", type: "Onaylamak için e-posta adresinizi yazın",
     mismatch: "E-posta eşleşmiyor.", removed: "Hesabınız silindi.", signOut: "Çıkış", cancel: "Vazgeç",
     lastOwner: "Bu hesap panelin tek yöneticisi. Önce başka bir Owner ekleyin.", failed: "İşlem yapılamadı. Daha sonra tekrar deneyin.",
-    back: "Girişe dön", weak: "Parola kabul edilmedi. Daha uzun bir parola deneyin.",
+    back: "Girişe dön", confirmed: "E-posta adresiniz doğrulandı. Uygulamaya dönüp giriş yapabilirsiniz.", usedLink: "Bu bağlantı daha önce kullanılmış veya süresi dolmuş. Adresiniz büyük olasılıkla doğrulandı: uygulamada giriş yapmayı deneyin.", weak: "Parola kabul edilmedi. Daha uzun bir parola deneyin.",
     twoStep: "İki adımlı doğrulama", twoStepCode: "Doğrulama uygulamasındaki kod", verify: "Doğrula",
   },
   en: {
@@ -30,7 +30,7 @@ const TEXT = {
     removeTitle: "Delete the account permanently?", removeBody: "The account is shared by the three apps; the backups of all three are deleted. This cannot be undone.", type: "Type your e-mail address to confirm",
     mismatch: "The e-mail does not match.", removed: "Your account is deleted.", signOut: "Sign out", cancel: "Cancel",
     lastOwner: "This is the only admin of the panel. Add another owner first.", failed: "That did not work. Please try again later.",
-    back: "Back to sign in", weak: "The password was not accepted. Try a longer one.",
+    back: "Back to sign in", confirmed: "Your e-mail address is confirmed. Go back to the app and sign in.", usedLink: "This link was already used or has expired. Your address is most likely confirmed: try signing in in the app.", weak: "The password was not accepted. Try a longer one.",
     twoStep: "Two-step verification", twoStepCode: "Code from your authenticator app", verify: "Verify",
   },
 };
@@ -42,6 +42,7 @@ const root = document.querySelector("#app");
 // Invitation and recovery links arrive with the session in the address.
 const fromLink = /type=(invite|recovery)/.test(location.hash);
 const deadLink = location.hash.includes("error_code=");
+const signedUp = /type=signup/.test(location.hash);
 const sb = window.supabase.createClient(config.SUPABASE_URL, config.SUPABASE_ANON_KEY, {
   auth: { storage: window.sessionStorage, detectSessionInUrl: true, flowType: "implicit" },
 });
@@ -173,4 +174,5 @@ async function start() {
 }
 
 await start();
-if (deadLink) say(t("bad"), "error");
+if (signedUp) say(t("confirmed"));
+if (deadLink) say(t("usedLink"), "error");
